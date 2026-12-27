@@ -15,7 +15,7 @@ on:
 permissions: {}
 jobs:
   scan:
-    uses: RSOLV-dev/rsolv-action/.github/workflows/rsolv-scan.yml@cbe2740c1ef7a838edbc1e5f2b5680ca955bc823 # v5 Wk (rsolv-host 0.2.2, 2026-12-17 decision keys)
+    uses: RSOLV-dev/rsolv-action/.github/workflows/rsolv-scan.yml@5671d4787913d2a1c5698979e79ba31e89ac9303 # v5 W5 (rsolv-host 0.4.0, refusal filing)
     permissions:
       contents: read
       issues: write
@@ -30,7 +30,7 @@ jobs:
         issue: ${{ fromJSON(needs.scan.outputs.issues) }}
       max-parallel: 4
       fail-fast: false
-    uses: RSOLV-dev/rsolv-action/.github/workflows/rsolv-issue.yml@cbe2740c1ef7a838edbc1e5f2b5680ca955bc823 # v5 Wk (rsolv-host 0.2.2, 2026-12-17 decision keys)
+    uses: RSOLV-dev/rsolv-action/.github/workflows/rsolv-issue.yml@5671d4787913d2a1c5698979e79ba31e89ac9303 # v5 W5 (rsolv-host 0.4.0, refusal filing)
     # The most any of its jobs may ask for. work and verify ask for contents: read and id-token
     # only; publish adds the writes, and runs only after verify proves the fix.
     permissions:
